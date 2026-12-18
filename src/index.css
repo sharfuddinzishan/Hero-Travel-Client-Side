@@ -91,3 +91,35 @@ img {
     width: 100% !important;
   }
 }
+
+/* Tour carousel image fixed size, layout jump hobe na */
+.tour-carousel-img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  h1 { font-size: 1.7rem; }
+  h2, .fs-1 { font-size: 1.5rem !important; }
+  .container, .container-fluid {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  /* Input e tap korle mobile zoom hobe na */
+  .form-control, .form-select {
+    font-size: 16px;
+    min-height: 46px;
+  }
+  .btn { min-height: 44px; }
+  .navbar-nav .nav-link {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .package-info th, .package-info td {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+  .nav-tabs .nav-link {
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+}

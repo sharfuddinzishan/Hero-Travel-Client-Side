@@ -32,13 +32,13 @@ const TourDetails = () => {
                     <div id="carouselExampleControls" className="carousel slide" data-bs-ride="carousel">
                         <div className="carousel-inner">
                             <div className="carousel-item active">
-                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                             </div>
                             <div className="carousel-item">
-                                <img src="https://nijhoom.b-cdn.net/wp-content/uploads/images/tour_photos/sylhet-srimangal-tours/srimangal-day-tour/srimangal-day-tour-cover-600x338-o.jpg" className="d-block w-100 img-fluid" alt="..." />
+                                <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                             </div>
                             <div className="carousel-item">
-                                <img src="https://nijhoom.com/bangladesh-tour/dhaka-photography-tour/shipyards-posing-kids-jumping/" className="d-block w-100 img-fluid" alt="..." />
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                             </div>
                         </div>
                         <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">

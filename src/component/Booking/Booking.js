@@ -66,13 +66,13 @@ const Booking = (props) => {
                 {errors.journeyDate && <span className="errorInput text-danger fw-bold">Journey date is required</span>}
             </div>
             <div className="row g-2">
-                <div className="col-6">
+                <div className="col-12 col-sm-6">
                     <label className="form-label">Adults (Above 12 Years)</label>
                     <input className="form-control" type="number" min="1" placeholder="Number Of Adults"
                         {...register("adults", { required: true, min: 1 })} />
                     {errors.adults && <span className="errorInput text-danger fw-bold">Minimum 1 Adults</span>}
                 </div>
-                <div className="col-6">
+                <div className="col-12 col-sm-6">
                     <label className="form-label">Children (5 to 12 Years)</label>
                     <input className="form-control" type="number" min="0" defaultValue="0" placeholder="Children"
                         {...register("children", { min: 0 })} />

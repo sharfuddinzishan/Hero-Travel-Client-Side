@@ -55,7 +55,7 @@ function Account({ defaultLogin }) {
                         </div>
                     </div>
                     <div className="col-lg-4">
-                        <img className="img-fluid pt-5" src="/images/account.png" loading="lazy" alt="" />
+                        <img className="img-fluid pt-5" src="/images/account.png" loading="lazy" alt="Account" />
                     </div>
                 </div>
             </div>

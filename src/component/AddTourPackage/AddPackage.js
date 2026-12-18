@@ -36,25 +36,25 @@ const AddTourPackage = () => {
                             <label>Package Name</label>
                             <input {...register("title", { required: true })} placeholder="Tour Title" />
                             <div className="row gy-1">
-                                <div className="col-6">
+                                <div className="col-12 col-sm-6">
                                     <div className="d-flex flex-column">
                                         <label>Days</label>
                                         <input defaultValue="1" {...register("days",)} placeholder="nb of days" />
                                     </div>
                                 </div>
-                                <div className="col-6">
+                                <div className="col-12 col-sm-6">
                                     <div className="d-flex flex-column">
                                         <label>Nights</label>
                                         <input defaultValue="1" {...register("nights",)} placeholder="nb of nights" />
                                     </div>
                                 </div>
-                                <div className="col-6">
+                                <div className="col-12 col-sm-6">
                                     <div className="d-flex flex-column">
                                         <label>Package Cost</label>
                                         <input type="number" {...register("price",)} placeholder="approx. package cost" />
                                     </div>
                                 </div>
-                                <div className="col-6">
+                                <div className="col-12 col-sm-6">
                                     <div className="d-flex flex-column">
                                         <label>Best Time</label>
                                         <input {...register("besttime", { required: true })} placeholder="Best Time To Go" />

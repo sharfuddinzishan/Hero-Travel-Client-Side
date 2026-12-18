@@ -53,7 +53,7 @@ function App() {
             <Route path="/contact" element={<Contact></Contact>} />
             <Route path="/about" element={<AboutUs></AboutUs>} />
             <Route path="/packages" element={<Packages />} />
-            <Route path="/packages/:tourPackageID" element={<PackageBooking />} />
+            <Route path="/packages/:tourPackageID" element={<PrivateRoute><PackageBooking /></PrivateRoute>} />
             <Route path="/booking" element={<PrivateRoute><BookingForm /></PrivateRoute>} />
             {/* USER PART */}
             <Route path="/user/tours" element={<PrivateRoute><MyTours /></PrivateRoute>} />

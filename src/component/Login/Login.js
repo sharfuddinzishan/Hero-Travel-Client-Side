@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import useAuth from './../../Hooks/useAuth';
+import GoogleButton from '../GoogleButton/GoogleButton';
 
 const Login = () => {
     // Retrieved firebase methos, state from custom hook
@@ -29,6 +30,7 @@ const Login = () => {
                 console.log('Hi ', redirect_uri)
                 history(redirect_uri);
             })
+            .catch(error => setError(error.message))
     }
 
     // Handle login form with given password and email 
@@ -67,9 +69,9 @@ const Login = () => {
                         <label className="form-label">Password</label>
                         <input onChange={handleInput} type="password" className="form-control" required placeholder="Your Password" />
                     </div>
-                    <button type="submit" className="btn btn-primary">Login</button>
+                    <button type="submit" className="btn btn-primary w-100 py-2 fw-bold">Login</button>
                 </form>
-                <button onClick={handleGoogleLogin} className="d-block mx-auto mt-3 btn btn-primary">Google Login</button>
+                <GoogleButton onClick={handleGoogleLogin} />
                 {/* Demo Account Info */}
                 <div className="alert alert-light mt-4">
                     <h5>Demo Account</h5>

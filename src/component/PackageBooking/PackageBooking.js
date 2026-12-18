@@ -89,13 +89,13 @@ const PackageBooking = () => {
                                             <div id="carouselExampleControls" className="carousel slide" data-bs-ride="carousel">
                                                 <div className="carousel-inner">
                                                     <div className="carousel-item active">
-                                                        <img src={smallImage(coverImage, 800)} loading="lazy" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src={smallImage(coverImage, 600)} loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                                                     </div>
                                                     <div className="carousel-item">
-                                                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                                                     </div>
                                                     <div className="carousel-item">
-                                                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                                                     </div>
                                                 </div>
                                                 <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">

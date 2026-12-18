@@ -15,7 +15,7 @@ const AboutUs = () => {
 
                     <div className="row">
                         <div className="col-lg-6">
-                            <img src="/images/about.jpg" loading="lazy" className="img-fluid" alt="" />
+                            <img src="/images/about.jpg" loading="lazy" className="img-fluid" alt="About Hero Travel" />
                         </div>
                         <div className="col-lg-6 pt-4 pt-lg-0 content">
                             <h3>Our Strength</h3>

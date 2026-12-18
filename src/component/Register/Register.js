@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import initialization from './../../firebase/firebaseInitialize';
 import useAuth from '../../Hooks/useAuth';
 import { useNavigate, useLocation } from 'react-router-dom';
+import GoogleButton from '../GoogleButton/GoogleButton';
 
 initialization();
 const Register = () => {
     // Get Firebase settings  from custom hook
-    const { createUser, setUserFullName, error, setError } = useAuth();
+    const { createUser, signInGoogle, setUserFullName, error, setError } = useAuth();
     const [userName, setUserName] = useState();
     const [email, setEmail] = useState();
     const [pass, setPass] = useState();
@@ -22,6 +23,16 @@ const Register = () => {
             setEmail(e.target.value)
         else
             setPass(e.target.value)
+    }
+
+    // Google POP up login
+    const handleGoogleLogin = () => {
+        signInGoogle()
+            .then(() => {
+                setError('');
+                history(redirect_uri);
+            })
+            .catch(error => setError(error.message))
     }
 
     const handleRegistrationForm = (e) => {
@@ -57,8 +68,9 @@ const Register = () => {
                         <input onChange={handleInput} type="password" className="form-control" required />
                         <span id="passwordHelpInline" className="form-text">Must be 6-20 characters long.</span>
                     </div>
-                    <button type="submit" className="btn btn-primary">Submit</button>
+                    <button type="submit" className="btn btn-primary w-100 py-2 fw-bold">Create Account</button>
                 </form>
+                <GoogleButton onClick={handleGoogleLogin} />
                 {/* Demo Account Info */}
                 <div className="alert alert-light mt-4">
                     <h5>Demo Account</h5>
