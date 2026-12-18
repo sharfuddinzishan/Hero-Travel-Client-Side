@@ -89,7 +89,7 @@ const PackageBooking = () => {
                                             <div id="carouselExampleControls" className="carousel slide" data-bs-ride="carousel">
                                                 <div className="carousel-inner">
                                                     <div className="carousel-item active">
-                                                        <img src={smallImage(coverImage, 600)} loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
+                                                        <img src={smallImage(coverImage, 600)} onError={e => { e.currentTarget.src = '/images/about.jpg'; }} loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
                                                     </div>
                                                     <div className="carousel-item">
                                                         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid tour-carousel-img" alt="Tour" />
