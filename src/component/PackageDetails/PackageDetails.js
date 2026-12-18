@@ -1,5 +1,6 @@
+import { API_URL } from '../../api';
 import React, { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
 
 
@@ -14,7 +15,7 @@ const PackageDetails = () => {
 
     useEffect(() => {
         setLoader(true);
-        axios.get(`https://spooky-grave-06095.herokuapp.com/packages/${tourPackageID}`)
+        axios.get(`${API_URL}/packages/${tourPackageID}`)
             .then(result => {
                 setSinglePackage(result.data);
                 setLoader(false);

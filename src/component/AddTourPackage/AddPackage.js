@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useState } from 'react';
 import './AddPackage.css';
@@ -11,7 +12,7 @@ const AddTourPackage = () => {
     const onSubmit = data => {
         setLoader(true);
         setInsertStatus(true);
-        axios.post('https://spooky-grave-06095.herokuapp.com/packages', data)
+        axios.post(`${API_URL}/packages`, data)
             .then(response => {
                 if (response.data.acknowledged) {
                     setInsertStatus(true);

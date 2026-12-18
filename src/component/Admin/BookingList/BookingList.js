@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,7 +11,7 @@ const BookingList = () => {
     // Get All Booking List 
     useEffect(() => {
         setLoader(true);
-        axios.get(`https://spooky-grave-06095.herokuapp.com/tours`)
+        axios.get(`${API_URL}/tours`)
             .then(result => {
                 if (result.status === 200) {
                     setSingleUserTours(result.data);
@@ -26,7 +27,7 @@ const BookingList = () => {
         const prompt = window.confirm('Want To Cancel  Booking?');
         if (prompt === true) {
             setResult(false);
-            axios.put(`https://spooky-grave-06095.herokuapp.com/user/tour/${bookingID}?action=cancel`)
+            axios.put(`${API_URL}/user/tour/${bookingID}?action=cancel`)
                 .then(result => {
                     setResult(true)
                 })
@@ -40,7 +41,7 @@ const BookingList = () => {
         const prompt = window.confirm('Want To Confirm Booking?');
         if (prompt === true) {
             setResult(false);
-            axios.put(`https://spooky-grave-06095.herokuapp.com/user/tour/${bookingID}?action=confirm`)
+            axios.put(`${API_URL}/user/tour/${bookingID}?action=confirm`)
                 .then(result => {
                     setResult(true)
                 })
@@ -54,7 +55,7 @@ const BookingList = () => {
         const prompt = window.confirm('Want To Delete?');
         if (prompt === true) {
             setResult(false);
-            axios.delete(`https://spooky-grave-06095.herokuapp.com/user/tour/${bookingID}`)
+            axios.delete(`${API_URL}/user/tour/${bookingID}`)
                 .then(result => {
                     setResult(true)
                 })

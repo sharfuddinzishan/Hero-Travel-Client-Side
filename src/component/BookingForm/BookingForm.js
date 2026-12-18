@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import moment from 'moment';
 import React, { useState, useEffect } from 'react';
@@ -14,7 +15,7 @@ const BookingForm = () => {
     // State for specific package details 
     const [singlePackage, setSinglePackage] = useState({});
     useEffect(() => {
-        axios.get('https://spooky-grave-06095.herokuapp.com/titles')
+        axios.get(`${API_URL}/titles`)
             .then(result => {
                 setPackageTitles(result.data);
             })
@@ -27,7 +28,7 @@ const BookingForm = () => {
 
     const onSubmit = (data) => {
         const tourPackageID = data.packageID;
-        axios.get(`https://spooky-grave-06095.herokuapp.com/packages/${tourPackageID}`)
+        axios.get(`${API_URL}/packages/${tourPackageID}`)
             .then(result => {
                 setSinglePackage(result.data);
             })
@@ -51,7 +52,7 @@ const BookingForm = () => {
         data['bookingStatus'] = 'pending';
 
         if (singlePackage?.title) {
-            axios.post('https://spooky-grave-06095.herokuapp.com/booking', data)
+            axios.post(`${API_URL}/booking`, data)
                 .then(result => {
                     alert('Inserted Order')
                 })

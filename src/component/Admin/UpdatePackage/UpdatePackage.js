@@ -1,16 +1,17 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useState, useEffect, } from 'react';
-import { useHistory, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const UpdatePackage = () => {
     // const { register, handleSubmit, formState: { errors } } = useForm();
     const { PackageID } = useParams();
     const [loader, setLoader] = useState(false);
     const [PackagesList, setPackagesList] = useState({});
-    const history = useHistory();
+    const history = useNavigate();
     useEffect(() => {
         setLoader(true);
-        axios.get(`https://spooky-grave-06095.herokuapp.com/packages/${PackageID}`)
+        axios.get(`${API_URL}/packages/${PackageID}`)
             .then(result => {
                 setPackagesList(result.data);
                 setLoader(false);
@@ -181,10 +182,10 @@ const UpdatePackage = () => {
 
     const handleUpdateForm = (e) => {
         e.preventDefault();
-        axios.put(`https://spooky-grave-06095.herokuapp.com/admin/package/update/${PackageID}`, PackagesList)
+        axios.put(`${API_URL}/admin/package/update/${PackageID}`, PackagesList)
             .then(result => {
                 alert('Package Successfully Updated')
-                history.push(`/admin/packages`);
+                history(`/admin/packages`);
             })
             .catch(e => { alert('Updated Error') })
     };

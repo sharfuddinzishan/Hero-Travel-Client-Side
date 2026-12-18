@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter, Route, Switch } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './component/Header/Header';
 import Account from './component/Account/Account';
 import Home from './component/Home/Home';
@@ -27,61 +27,27 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Header></Header>
-          <Switch>
-            <Route exact path="/">
-              <Home></Home>
-            </Route>
-            <Route exact path="/home">
-              <Home></Home>
-            </Route>
-            <Route exact path="/account">
-              <Account></Account>
-            </Route>
-            <Route exact path="/contact">
-              <Contact></Contact>
-            </Route>
-            <Route exact path="/about">
-              <AboutUs></AboutUs>
-            </Route>
-            <Route exact path="/packages">
-              <Packages />
-            </Route>
-            <Route exact path="/packages/:tourPackageID">
-              <PackageBooking />
-            </Route>
-            <PrivateRoute exact path="/booking">
-              <BookingForm />
-            </PrivateRoute>
+          <Routes>
+            <Route path="/" element={<Home></Home>} />
+            <Route path="/home" element={<Home></Home>} />
+            <Route path="/account" element={<Account></Account>} />
+            <Route path="/contact" element={<Contact></Contact>} />
+            <Route path="/about" element={<AboutUs></AboutUs>} />
+            <Route path="/packages" element={<Packages />} />
+            <Route path="/packages/:tourPackageID" element={<PackageBooking />} />
+            <Route path="/booking" element={<PrivateRoute><BookingForm /></PrivateRoute>} />
             {/* USER PART */}
-            <PrivateRoute exact path="/user/tours">
-              <MyTours />
-            </PrivateRoute>
-            <PrivateRoute exact path="/user/tours/:TourBookingID">
-              <TourDetails />
-            </PrivateRoute>
-            <PrivateRoute exact path="/user/tours/update/:TourBookingID">
-              <TourUpdates />
-            </PrivateRoute>
+            <Route path="/user/tours" element={<PrivateRoute><MyTours /></PrivateRoute>} />
+            <Route path="/user/tours/:TourBookingID" element={<PrivateRoute><TourDetails /></PrivateRoute>} />
+            <Route path="/user/tours/update/:TourBookingID" element={<PrivateRoute><TourUpdates /></PrivateRoute>} />
             {/* Admin Part  */}
-            <PrivateRoute exact path="/admin/tours">
-              <BookingList />
-            </PrivateRoute>
-            <PrivateRoute path="/admin/add/tourpackage">
-              <AddTourPackage />
-              <PrivateRoute exact path="/admin/packages">
-                <PackageList />
-              </PrivateRoute>
-            </PrivateRoute>
-            <PrivateRoute path="/admin/packages/update/:PackageID">
-              <UpdatePackage />
-            </PrivateRoute>
-            <PrivateRoute exact path="/admin/tours/update/:TourBookingID">
-              <BookingUpdate />
-            </PrivateRoute>
-            <Route path="*">
-              <NotFound></NotFound>
-            </Route>
-          </Switch>
+            <Route path="/admin/tours" element={<PrivateRoute><BookingList /></PrivateRoute>} />
+            <Route path="/admin/add/tourpackage" element={<PrivateRoute><AddTourPackage /></PrivateRoute>} />
+            <Route path="/admin/packages" element={<PrivateRoute><PackageList /></PrivateRoute>} />
+            <Route path="/admin/packages/update/:PackageID" element={<PrivateRoute><UpdatePackage /></PrivateRoute>} />
+            <Route path="/admin/tours/update/:TourBookingID" element={<PrivateRoute><BookingUpdate /></PrivateRoute>} />
+            <Route path="*" element={<NotFound></NotFound>} />
+          </Routes>
           <Footer></Footer>
         </BrowserRouter>
       </AuthProvider>

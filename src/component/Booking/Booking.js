@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import moment from 'moment';
 import React from 'react';
@@ -33,7 +34,7 @@ const Booking = (props) => {
         data['places'] = places;
         data['bookingDate'] = today;
         data['bookingStatus'] = 'pending';
-        axios.post('https://spooky-grave-06095.herokuapp.com/booking', data)
+        axios.post(`${API_URL}/booking`, data)
             .then(result => {
                 alert('Inserted Order', data?.title)
             })

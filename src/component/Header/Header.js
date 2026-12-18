@@ -33,10 +33,10 @@ const Header = () => {
                                         <li className="nav-item">
                                             <NavLink className="nav-link"
                                                 to="/account"
-                                                activeStyle={{
+                                                style={({ isActive }) => isActive ? {
                                                     fontWeight: "bold",
                                                     color: "#636"
-                                                }}>
+                                                } : undefined}>
                                                 Register
                                             </NavLink>
                                         </li>
@@ -48,20 +48,20 @@ const Header = () => {
                                             <li className="nav-item">
                                                 <NavLink className="nav-link"
                                                     to="/booking"
-                                                    activeStyle={{
+                                                    style={({ isActive }) => isActive ? {
                                                         fontWeight: "bold",
                                                         color: "#636"
-                                                    }}>
+                                                    } : undefined}>
                                                     Booking Tour
                                                 </NavLink>
                                             </li>
                                             <li className="nav-item">
                                                 <NavLink className="nav-link"
                                                     to="/user/tours"
-                                                    activeStyle={{
+                                                    style={({ isActive }) => isActive ? {
                                                         fontWeight: "bold",
                                                         color: "#636"
-                                                    }}>
+                                                    } : undefined}>
                                                     My Tours
                                                 </NavLink>
                                             </li>
@@ -73,30 +73,30 @@ const Header = () => {
                                                     <li className="dropdown-item">
                                                         <NavLink className="nav-link"
                                                             to="/admin/add/tourpackage"
-                                                            activeStyle={{
+                                                            style={({ isActive }) => isActive ? {
                                                                 fontWeight: "bold",
                                                                 color: "#636"
-                                                            }}>
+                                                            } : undefined}>
                                                             Add Package
                                                         </NavLink>
                                                     </li>
                                                     <li className="dropdown-item">
                                                         <NavLink className="nav-link"
                                                             to="/admin/packages"
-                                                            activeStyle={{
+                                                            style={({ isActive }) => isActive ? {
                                                                 fontWeight: "bold",
                                                                 color: "#636"
-                                                            }}>
+                                                            } : undefined}>
                                                             All Packages
                                                         </NavLink>
                                                     </li>
                                                     <li className="dropdown-item">
                                                         <NavLink className="nav-link"
                                                             to="/admin/tours"
-                                                            activeStyle={{
+                                                            style={({ isActive }) => isActive ? {
                                                                 fontWeight: "bold",
                                                                 color: "#636"
-                                                            }}>
+                                                            } : undefined}>
                                                             All Tours
                                                         </NavLink>
                                                     </li>
@@ -105,10 +105,10 @@ const Header = () => {
                                             <li className="nav-item">
                                                 <NavLink onClick={logOut} className="nav-link"
                                                     to="/home"
-                                                    activeStyle={{
+                                                    style={({ isActive }) => isActive ? {
                                                         fontWeight: "bold",
                                                         color: "#636"
-                                                    }}>
+                                                    } : undefined}>
                                                     LogOut
                                                 </NavLink>
                                             </li>

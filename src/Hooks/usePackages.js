@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 
@@ -6,7 +7,7 @@ export const usePackages = () => {
     const [loader, setLoader] = useState(false);
     useEffect(() => {
         setLoader(true);
-        let url = "https://spooky-grave-06095.herokuapp.com/packages";
+        let url = `${API_URL}/packages`;
         axios.get(url)
             .then(result => {
                 setPackages(result.data)

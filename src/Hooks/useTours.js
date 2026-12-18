@@ -1,10 +1,11 @@
+import { API_URL } from '../api';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 
 export const useTours = () => {
     const [allTours, setAllTours] = useState([]);
     useEffect(() => {
-        let url = "https://spooky-grave-06095.herokuapp.com/tours";
+        let url = `${API_URL}/tours`;
         axios.get(url)
             .then(result => setAllTours(result.data))
     }, [])

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import initialization from './../../firebase/firebaseInitialize';
 import useAuth from '../../Hooks/useAuth';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 initialization();
 const Register = () => {
@@ -11,7 +11,7 @@ const Register = () => {
     const [email, setEmail] = useState();
     const [pass, setPass] = useState();
     const location = useLocation();
-    const history = useHistory();
+    const history = useNavigate();
     const redirect_uri = location.state?.from || '/home';
 
     // Get Input Values from registration field 
@@ -31,7 +31,7 @@ const Register = () => {
                 // Update user by providing nrewly registerd person name 
                 setUserFullName(userName)
                 setError('');
-                history.push(redirect_uri)
+                history(redirect_uri)
             })
             .catch(error => {
                 setError(error.message)

@@ -1,6 +1,7 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
 import './TourDetails.css'
 
 const TourDetails = () => {
@@ -8,7 +9,7 @@ const TourDetails = () => {
     // State for specific tour details 
     const [Tour, setTour] = useState({});
     useEffect(() => {
-        axios.get(`https://spooky-grave-06095.herokuapp.com/user/tour?bookingid=${TourBookingID}`)
+        axios.get(`${API_URL}/user/tour?bookingid=${TourBookingID}`)
             .then(result => {
                 setTour(result.data);
             })

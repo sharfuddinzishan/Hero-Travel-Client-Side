@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 import useAuth from './../../Hooks/useAuth';
 
 const Login = () => {
@@ -8,7 +8,7 @@ const Login = () => {
     const [mail, setMail] = useState();
     const [password, setPassword] = useState();
     const location = useLocation();
-    const history = useHistory();
+    const history = useNavigate();
     const redirect_uri = location.state?.from || '/home';
 
     // Get Input Values
@@ -27,7 +27,7 @@ const Login = () => {
                 // window.location = '/home';
                 setError('');
                 console.log('Hi ', redirect_uri)
-                history.push(redirect_uri);
+                history(redirect_uri);
             })
     }
 
@@ -38,7 +38,7 @@ const Login = () => {
             .then(() => {
                 setError('');
                 // window.location = '/home';
-                history.push(redirect_uri);
+                history(redirect_uri);
             })
             .catch(error => {
                 setError(error.message)

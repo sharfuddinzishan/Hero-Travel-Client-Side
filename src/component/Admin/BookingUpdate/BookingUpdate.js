@@ -1,17 +1,18 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import moment from 'moment';
 import React, { useState, useEffect, } from 'react';
-import { useHistory, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const BookingUpdate = () => {
     // const { register, handleSubmit, formState: { errors } } = useForm();
     const { TourBookingID } = useParams();
     const [loader, setLoader] = useState(false);
     const [Tour, setTour] = useState({});
-    const history = useHistory();
+    const history = useNavigate();
     useEffect(() => {
         setLoader(true);
-        axios.get(`https://spooky-grave-06095.herokuapp.com/user/tour?bookingid=${TourBookingID}`)
+        axios.get(`${API_URL}/user/tour?bookingid=${TourBookingID}`)
             .then(result => {
                 setTour(result.data);
                 setLoader(false);
@@ -176,10 +177,10 @@ const BookingUpdate = () => {
 
     const handleUpdateForm = (e) => {
         e.preventDefault();
-        axios.put(`https://spooky-grave-06095.herokuapp.com/user/tour/update/${TourBookingID}?role=admin`, Tour)
+        axios.put(`${API_URL}/user/tour/update/${TourBookingID}?role=admin`, Tour)
             .then(result => {
                 alert('Order Successfully Updated')
-                history.push(`/admin/tours`);
+                history(`/admin/tours`);
             })
             .catch(e => { alert('Updated Error') })
     };
@@ -191,7 +192,7 @@ const BookingUpdate = () => {
     // }
 
     // const onSubmit = (data) => {
-    //     axios.put(`https://spooky-grave-06095.herokuapp.com/user/tour/update/${TourBookingID}`, data)
+    //     axios.put(`${API_URL}/user/tour/update/${TourBookingID}`, data)
     //         .then(result => {
     //             alert('Updated Order')
     //         })

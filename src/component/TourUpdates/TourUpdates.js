@@ -1,7 +1,8 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import moment from 'moment';
 import React, { useState, useEffect, } from 'react';
-import { useHistory, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const TourUpdates = () => {
     const { TourBookingID } = useParams();
@@ -13,11 +14,11 @@ const TourUpdates = () => {
         contactNo: '',
         message: ''
     });
-    const history = useHistory();
+    const history = useNavigate();
     // Load Specific Booking Details when TourBookingID set from useParam 
     useEffect(() => {
         setLoader(true);
-        axios.get(`https://spooky-grave-06095.herokuapp.com/user/tour?bookingid=${TourBookingID}`)
+        axios.get(`${API_URL}/user/tour?bookingid=${TourBookingID}`)
             .then(result => {
                 setTour(result.data);
                 setLoader(false);
@@ -91,10 +92,10 @@ const TourUpdates = () => {
 
     const handleUpdateForm = (e) => {
         e.preventDefault();
-        axios.put(`https://spooky-grave-06095.herokuapp.com/user/tour/update/${TourBookingID}`, Tour)
+        axios.put(`${API_URL}/user/tour/update/${TourBookingID}`, Tour)
             .then(result => {
                 alert('Updated Order')
-                history.push(`/user/tours/${TourBookingID}`);
+                history(`/user/tours/${TourBookingID}`);
             })
             .catch(e => { alert('Inserted Error') })
     };

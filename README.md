@@ -1,23 +1,48 @@
-# Hero Travel 
+# Hero Travel
 
-This is Full Complete Project Based On react js [Click here for LIve Site Firebase Link](https://hero-travel.web.app/).
+Tour booking website. User can see tour packages and book a tour.
+Admin can add/update package and manage all booking.
 
+## Live Link
 
-# Featured of this project
+- Website: https://hero-travel-client.netlify.app
+- Server API: https://hero-travel-server.netlify.app/api/packages
 
-1. User Can See Own Booking History and Can Cancel
-2. To make Booking request, user have to logged into system
-3. To get booking details also need to login
-4. All Booking and Packages Insert Update Delete only showed to authentic user in ADMIN Menu
-5. Sort User All Booking list by EMAIL
-6. Get only List of Packages for used in dropdown
-7. If Booking is confirm then normal user can non cancel or delete that but admin have permission for these operation
+## Server Repo
 
-## Topics Covered 
-1. Express
-2. API Method: GET POST PUT DELETE
-3. Moment JS
+Backend code is in this repo: https://github.com/sharfuddinzishan/Hero-Travel-Server-Side
 
-# Future Scope
-1. Improved Design
-2. Added More Section in Home Page
+## Technology
+
+- React 19
+- React Router 7
+- Vite
+- Bootstrap 5
+- Firebase Authentication
+- Axios
+
+## Run in Local
+
+```
+npm install
+npm run dev
+```
+
+Before run, copy `.env.example` to `.env` and put your own values.
+Server also need to run, otherwise package will not load.
+
+## Env
+
+- `VITE_API_URL` - server link + `/api`. Local: `http://localhost:4000/api`
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`,
+  `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`,
+  `VITE_FIREBASE_APP_ID` - from Firebase project settings
+
+## Deploy in Netlify
+
+1. Add this repo in Netlify. Build command and publish folder are in `netlify.toml`.
+2. Add the env variables above in Netlify site settings.
+   `VITE_API_URL` will be the server Netlify site link + `/api`.
+3. Deploy.
+4. Add the live site domain in Firebase Authentication authorized domains,
+   otherwise Google login will not work.
