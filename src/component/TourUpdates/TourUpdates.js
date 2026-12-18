@@ -101,7 +101,7 @@ const TourUpdates = () => {
     };
 
     return (
-        <div className="booking-section container p-5">
+        <div className="booking-section container p-3 p-md-5">
             <h3 className="section-title text-center">Update Your Tours Information</h3>
             <h6 className="text-center pb-3"><b>Hero Travel</b> is your one stop destination for the best budget holiday tours.</h6>
             {

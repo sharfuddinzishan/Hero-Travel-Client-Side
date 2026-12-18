@@ -25,7 +25,7 @@ const AddTourPackage = () => {
     }
 
     return (
-        <div className="add-service-section p-5 container">
+        <div className="add-service-section p-3 p-md-5 container">
             <h1 className="section-title text-center">Add Tour Packages Here</h1>
             {!insertStatus ? <span>Sorry, Insert Operation Failed, try again please</span> : ''}
             <div className="row">

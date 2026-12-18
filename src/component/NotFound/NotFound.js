@@ -1,9 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const NotFound = () => {
     return (
         <>
-            <section className="section404 p-5">
+            <section className="section404 p-3 p-md-5">
                 <div className="container">
                     <div className="row">
                         <div className="col-md-7 d-flex flex-column justify-content-center">
@@ -11,12 +12,12 @@ const NotFound = () => {
                                 Sorry, we couldn't find what you're looking for.
                             </h2>
                             <p className="text-muted text-start">The page or post may have been removed.</p>
-                            <button className="mt-3 d-block mx-auto btn btn-lg btn-outline-warning text-primary">Back
+                            <Link to="/" className="mt-3 d-block mx-auto btn btn-lg btn-outline-warning text-primary">Back
                                 To Home
-                                Page</button>
+                                Page</Link>
                         </div>
                         <div className="col-md-5">
-                            <img src="https://i.ibb.co/GJh6j8k/img-couch-2x.png"
+                            <img src="/images/notfound.png" loading="lazy"
                                 className="w-100 img-fluid" alt="" />
                         </div>
                     </div>

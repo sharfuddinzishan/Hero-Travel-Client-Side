@@ -64,3 +64,30 @@ BUTTONS
   color: #331f65;
 }
 
+
+/* Mobile responsive fix */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+img {
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .section-title {
+    font-size: 1.6rem !important;
+  }
+  .banner-section {
+    background-attachment: scroll;
+    text-align: center;
+  }
+  .table {
+    font-size: 0.8rem;
+  }
+  .navbar-brand img {
+    height: 42px !important;
+  }
+  iframe {
+    width: 100% !important;
+  }
+}

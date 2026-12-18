@@ -1,4 +1,4 @@
-import { API_URL } from '../../api';
+import { API_URL, smallImage } from '../../api';
 import React, { useEffect, useState } from 'react';
 import './PackageBooking.css'
 import { useLocation, useParams } from 'react-router-dom';
@@ -36,20 +36,20 @@ const PackageBooking = () => {
         besttime,
         places,
         attraction,
-        // theme: coverImage,
+        theme: coverImage,
         overview,
         highlights } = singlePackage || {}
 
     return (
         <>
-            <div className="container-fluid p-5">
+            <div className="container-fluid p-3 p-md-5">
                 <h2 className="section-title lh-1 fs-1 pb-3 fw-normal text-center text-uppercase">{title}</h2>
                 {
                     loader ? <span>Please Wait, Data loaded in processing</span>
                         :
                         <div className="row">
                             <div className="col-12 col-md-5">
-                                <table className="table table-sm table-responsive">
+                                <div className="table-responsive"><table className="table table-sm">
                                     <tbody className="package-info">
                                         <tr>
                                             <th scope="row">Duration</th>
@@ -72,7 +72,7 @@ const PackageBooking = () => {
                                             <td>USD {price}</td>
                                         </tr>
                                     </tbody>
-                                </table>
+                                </table></div>
                             </div>
                             {
                                 queryParams !== 'packagedetails'
@@ -89,13 +89,13 @@ const PackageBooking = () => {
                                             <div id="carouselExampleControls" className="carousel slide" data-bs-ride="carousel">
                                                 <div className="carousel-inner">
                                                     <div className="carousel-item active">
-                                                        <img src="https://www.shikhar.com/images/gallery/tours/462/Andaman%20Shikhar%20Travels1.jpg" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src={smallImage(coverImage, 800)} loading="lazy" className="d-block w-100 img-fluid" alt="..." />
                                                     </div>
                                                     <div className="carousel-item">
-                                                        <img src="https://www.shikhar.com/images/gallery/tours/462/Andaman%20Shikhar%20Travels.jpg" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
                                                     </div>
                                                     <div className="carousel-item">
-                                                        <img src="https://www.shikhar.com/images/gallery/tours/462/Andaman%20Shikhar%20Travels2.jpg" className="d-block w-100 img-fluid" alt="..." />
+                                                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
                                                     </div>
                                                 </div>
                                                 <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">

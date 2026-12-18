@@ -38,7 +38,7 @@ const PackageDetails = () => {
     console.log('Single package: ', singlePackage)
     return (
         <>
-            <div className="container-fluid p-5">
+            <div className="container-fluid p-3 p-md-5">
                 <h1>Hello</h1>
                 <h2 className="section-title lh-1 fs-1 pb-3 fw-normal text-center text-uppercase">{title}</h2>
                 {

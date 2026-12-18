@@ -4,7 +4,7 @@ const AboutUs = () => {
     return (
         <>
             <section>
-                <div className="container p-5">
+                <div className="container p-3 p-md-5">
                     <h3 className="section-title text-center">About <b>Us</b></h3>
                     <p>
                         HeroTravel Tours is an award winning local tour operator in Bangladesh.
@@ -15,7 +15,7 @@ const AboutUs = () => {
 
                     <div className="row">
                         <div className="col-lg-6">
-                            <img src="https://i.ibb.co/0CmqtYL/inani-beach.jpg" className="img-fluid" alt="" />
+                            <img src="/images/about.jpg" loading="lazy" className="img-fluid" alt="" />
                         </div>
                         <div className="col-lg-6 pt-4 pt-lg-0 content">
                             <h3>Our Strength</h3>

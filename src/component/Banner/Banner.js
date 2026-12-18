@@ -5,10 +5,10 @@ import './Banner.css';
 const Banner = () => {
     return (
         <>
-            <section className="banner-section p-5">
-                <div className="row mt-5">
+            <section className="banner-section p-3 p-md-5">
+                <div className="row mt-2 mt-md-5 text-center text-md-start">
                     <div className="col-md-6">
-                        <img className="animated zoomIn img-fluid w-75" alt="" src="https://i.im.ge/2021/10/31/owsZAT.png" />
+                        <img className="animated zoomIn img-fluid w-75" alt="" src="/images/banner.png" />
                     </div>
                     <div className="col-md-6">
                         <div className="overflow-hidden">

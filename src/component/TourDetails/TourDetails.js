@@ -26,13 +26,13 @@ const TourDetails = () => {
         // journeyDate,
     } = Tour || {}
     return (
-        <div className="container p-5">
+        <div className="container p-3 p-md-5">
             <div className="row">
                 <div className="col-12 col-md-5">
                     <div id="carouselExampleControls" className="carousel slide" data-bs-ride="carousel">
                         <div className="carousel-inner">
                             <div className="carousel-item active">
-                                <img src="https://www.shikhar.com/images/gallery/tours/462/Andaman%20Shikhar%20Travels1.jpg" className="d-block w-100 img-fluid" alt="..." />
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=60&auto=format&fit=crop" loading="lazy" className="d-block w-100 img-fluid" alt="..." />
                             </div>
                             <div className="carousel-item">
                                 <img src="https://nijhoom.b-cdn.net/wp-content/uploads/images/tour_photos/sylhet-srimangal-tours/srimangal-day-tour/srimangal-day-tour-cover-600x338-o.jpg" className="d-block w-100 img-fluid" alt="..." />

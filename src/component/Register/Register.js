@@ -39,13 +39,13 @@ const Register = () => {
     }
     return (
         <>
-            <div className="container p-5">
-                <h1 className="text-center text-light">Register Here</h1>
+            <div className="container p-3 p-md-5">
+                <h1 className="text-center text-dark">Register Here</h1>
                 {error?.length ? <p className="h6 text-muted">{error}</p> : ''}
                 <form onSubmit={handleRegistrationForm}>
                     <div className="mb-3">
                         <label className="form-label">Name</label>
-                        <input onChange={handleInput} type="text" className="form-control" />
+                        <input onChange={handleInput} type="text" className="form-control" required placeholder="Your Name" />
                     </div>
                     <div className="mb-3">
                         <label className="form-label">Email address</label>
@@ -59,6 +59,12 @@ const Register = () => {
                     </div>
                     <button type="submit" className="btn btn-primary">Submit</button>
                 </form>
+                {/* Demo Account Info */}
+                <div className="alert alert-light mt-4">
+                    <h5>Demo Account</h5>
+                    <p className="mb-1"><b>Demo Admin:</b> admin@herotravel.com / 123456</p>
+                    <p className="mb-0"><b>Demo User:</b> user@herotravel.com / 123456</p>
+                </div>
             </div>
         </>
     );

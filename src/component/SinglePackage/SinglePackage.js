@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { smallImage } from '../../api';
 
 const SinglePackage = (props) => {
 
@@ -25,11 +26,11 @@ const SinglePackage = (props) => {
             <div className="card h-100">
                 <div className="row g-0 p-0 m-0">
                     <div className="col-12 col-sm-4">
-                        <img src={coverImage} className="img-fluid w-100" alt="Not Found" />
+                        <img src={smallImage(coverImage)} loading="lazy" className="img-fluid w-100 h-100" style={{ objectFit: "cover", minHeight: "160px" }} alt={title} />
                     </div>
                     <div className="col-12 col-sm-8">
                         <div className="card-body">
-                            <h5 className="card-title text-capitalize">{title.toLowerCase()}</h5>
+                            <h5 className="card-title text-capitalize">{title?.toLowerCase()}</h5>
                             {/* <p className="card-text fs-6">
                                 {overview.slice(0, 90) + '......'}
                             </p> */}

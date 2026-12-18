@@ -1,12 +1,14 @@
 import React from 'react';
+import axios from 'axios';
+import { API_URL } from '../../../api';
 import { Link } from 'react-router-dom';
 import { usePackages } from '../../../Hooks/usePackages';
 
 const PackageList = () => {
-    const [packages] = usePackages();
+    const [packages, setPackages] = usePackages();
     return (
-        <div className="container-fluid p-5">
-            <h1 className="text-center">All Tour Booking Lists</h1>
+        <div className="container-fluid p-3 p-md-5">
+            <h1 className="text-center">All Tour Packages</h1>
             <div className="row">
                 <div className="col-12 table-responsive">
                     <table className="my-tours-table table table-striped table-hover table-sm align-middle">
@@ -20,6 +22,7 @@ const PackageList = () => {
                                 <th scope="col">Best Time</th>
                                 <th scope="col">Places</th>
                                 <th scope="col">Update</th>
+                                        <th scope="col">Delete</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -49,6 +52,13 @@ const PackageList = () => {
                                             <Link to={`/admin/packages/update/${packageID}`}
                                                 className="btn btn-sm btn-primary w-100">
                                                 Update</Link>
+                                        </td>
+                                        <td>
+                                            <button onClick={() => {
+                                                if (!window.confirm('Want To Delete Package?')) return;
+                                                axios.delete(`${API_URL}/admin/package/${packageID}`)
+                                                    .then(() => setPackages(packages.filter(singlePackage => singlePackage._id !== packageID)));
+                                            }} className="btn btn-sm btn-danger w-100">Delete</button>
                                         </td>
                                     </tr>
                                 })}

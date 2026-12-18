@@ -29,7 +29,7 @@ const MyTours = () => {
         const prompt = window.confirm('Want To Cancel  Booking?');
         if (prompt === true) {
             setResult(false);
-            axios.put(`${API_URL}/user/tour/${bookingID}`)
+            axios.put(`${API_URL}/user/tour/${bookingID}?action=cancel`)
                 .then(result => {
                     setResult(true)
                 })
@@ -56,7 +56,7 @@ const MyTours = () => {
     }
 
     return (
-        <div className="container-fluid p-5">
+        <div className="container-fluid p-3 p-md-5">
             <h1 className="text-center section-title pb-3">My Booked Tour Packages</h1>
             <div className="row">
                 <div className="col-12 table-responsive">

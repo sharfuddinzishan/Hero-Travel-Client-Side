@@ -4,7 +4,7 @@ import useAuth from './../../Hooks/useAuth';
 
 const Login = () => {
     // Retrieved firebase methos, state from custom hook
-    const { signInGoogle, signInEmailPass, error, setError } = useAuth();
+    const { signInGoogle, signInEmailPass, signInDemo, error, setError } = useAuth();
     const [mail, setMail] = useState();
     const [password, setPassword] = useState();
     const location = useLocation();
@@ -34,6 +34,15 @@ const Login = () => {
     // Handle login form with given password and email 
     const handleLoginForm = (e) => {
         e.preventDefault();
+        // Demo account hole Firebase charai login hobe
+        if (mail === 'admin@herotravel.com' || mail === 'user@herotravel.com') {
+            signInDemo(mail, password)
+                .then(() => {
+                    history(mail === 'admin@herotravel.com' ? '/dashboard' : redirect_uri);
+                })
+                .catch(error => setError(error.message))
+            return;
+        }
         signInEmailPass(mail, password)
             .then(() => {
                 setError('');
@@ -46,21 +55,27 @@ const Login = () => {
     }
     return (
         <>
-            <div className="container p-5">
-                <h1 className="text-center text-light">Login Panel</h1>
+            <div className="container p-3 p-md-5">
+                <h1 className="text-center text-dark">Login Panel</h1>
                 {error?.length ? <p className="h6 text-muted">{error}</p> : ''}
                 <form onSubmit={handleLoginForm}>
                     <div className="mb-3">
                         <label className="form-label">Email address</label>
-                        <input onBlur={handleInput} type="email" className="form-control" />
+                        <input onChange={handleInput} type="email" className="form-control" required placeholder="Your Email" />
                     </div>
                     <div className="mb-3">
                         <label className="form-label">Password</label>
-                        <input onBlur={handleInput} type="password" className="form-control" />
+                        <input onChange={handleInput} type="password" className="form-control" required placeholder="Your Password" />
                     </div>
                     <button type="submit" className="btn btn-primary">Login</button>
                 </form>
                 <button onClick={handleGoogleLogin} className="d-block mx-auto mt-3 btn btn-primary">Google Login</button>
+                {/* Demo Account Info */}
+                <div className="alert alert-light mt-4">
+                    <h5>Demo Account</h5>
+                    <p className="mb-1"><b>Demo Admin:</b> admin@herotravel.com / 123456</p>
+                    <p className="mb-0"><b>Demo User:</b> user@herotravel.com / 123456</p>
+                </div>
             </div>
         </>
     );
